@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Inventory Management</h1>
+        <p>Manage your products and stock efficiently</p>
+    </header>
+
+    <main>
+        <section class="dashboard">
+            <div class="card">
+                <h3>Total Products</h3>
+                <p id="totalProducts">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Stock</h3>
+                <p id="totalStock">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Low Stock Items</h3>
+                <p id="lowStock">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Inventory Value</h3>
+                <p id="inventoryValue">₹0.00</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2 id="formTitle">Add New Product</h2>
+
+            <form id="productForm">
+                <input type="hidden" id="productId">
+
+                <input type="text" id="name"
+                    placeholder="Product Name" required>
+
+                <input type="text" id="sku"
+                    placeholder="SKU" required>
+
+                <input type="text" id="category"
+                    placeholder="Category" required>
+
+                <input type="number" id="quantity"
+                    placeholder="Quantity" min="0" required>
+
+                <input type="number" id="price"
+                    placeholder="Price" min="0" step="0.01" required>
+
+                <input type="number" id="reorderLevel"
+                    placeholder="Reorder Level" min="0" value="5" required>
+
+                <button type="submit" id="submitBtn">
+                    Add Product
+                </button>
+
+                <button type="button" id="cancelEdit" hidden>
+                    Cancel
+                </button>
+            </form>
+        </section>
+
+        <section class="inventory-section">
+            <h2>Product Inventory</h2>
+
+            <div id="message"></div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>SKU</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Stock Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable">
+                        <tr>
+                            <td colspan="8">Loading products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
